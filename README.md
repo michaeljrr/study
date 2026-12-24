@@ -46,7 +46,13 @@ Do this after the new site is live on GitHub Pages, because the check opens its 
 
    `total` is the number of items. The bar stays hidden until something is done. This can't be tested locally with real data; set the key by hand in the browser console.
 
-4. **Check it**
+4. **Link back to the hub** from the new site. In sites built from the shared engine this is one line in `assets/js/core.js`, just before `side.append(scroll);` (copied sites already have it):
+
+   ```js
+   scroll.prepend(h('a', { class: 'nav-link hub-link', href: 'https://michaeljrr.github.io/study/' }, h('span', null, '← All study sites')));
+   ```
+
+5. **Check it**
 
    ```bash
    node tools/check.js                                    # must end with "bad 0"
@@ -55,7 +61,7 @@ Do this after the new site is live on GitHub Pages, because the check opens its 
 
    Look at it at phone width (375 px) and desktop width, in light and dark, and hover over the card to play its diagram.
 
-5. **Publish**
+6. **Publish**
 
    ```bash
    git add -A && git commit -m "Add My Topic" && git push

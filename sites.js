@@ -22,7 +22,7 @@ window.SITES = [
     group: 'interviews',
     title: 'System Design',
     about: 'Building blocks, edge cases and full worked designs, from a URL shortener to a payment system.',
-    facts: ['43 pages', '76 animations'],
+    facts: ['43 pages', '86 animations'],
     links: [['Mock interview', 'mock.html'], ['Questions', 'quiz.html'], ['Flashcards', 'flashcards.html'], ['Cheat sheet', 'cheatsheet.html']],
     color: '#6a4be8',
     art: 'scaling',
