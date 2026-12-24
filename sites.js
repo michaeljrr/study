@@ -1,0 +1,55 @@
+/* The list of study sites on the hub page. To add a site, add one entry here (see README.md),
+   then run: node tools/check.js */
+window.GROUPS = [
+  { id: 'interviews', title: 'Interview prep' },
+  { id: 'courses', title: 'University courses' },
+];
+
+window.SITES = [
+  {
+    id: 'neetcode-study',
+    group: 'interviews',
+    title: 'NeetCode 150',
+    about: 'The patterns behind the 150 problems. Each one goes from brute force to the best solution, with tested Python.',
+    facts: ['150 problems', '169 animations'],
+    links: [['Patterns', 'patterns.html'], ['Pattern drill', 'drill.html'], ['Tracker', 'tracker.html']],
+    color: '#11804a',
+    art: 'pointers',
+    progress: { key: 'nc.status', min: 2, total: 150, label: 'problems solved' },
+  },
+  {
+    id: 'system-design-study',
+    group: 'interviews',
+    title: 'System Design',
+    about: 'Building blocks, edge cases and full worked designs, from a URL shortener to a payment system.',
+    facts: ['43 pages', '76 animations'],
+    links: [['Mock interview', 'mock.html'], ['Questions', 'quiz.html'], ['Flashcards', 'flashcards.html'], ['Cheat sheet', 'cheatsheet.html']],
+    color: '#6a4be8',
+    art: 'scaling',
+    progress: { key: 'sd.status', min: 1, total: 38, label: 'pages read' },
+  },
+  {
+    id: 'network-sec-study',
+    group: 'courses',
+    title: 'Network Security',
+    code: 'SUTD 50.020',
+    about: 'Attacks and defences from ARP to Tor, with interactive labs and past papers with explained answers.',
+    facts: ['15 topics', '124 past-paper questions'],
+    links: [['Past papers', 'past.html'], ['Questions', 'quiz.html'], ['Flashcards', 'flashcards.html'], ['Summary sheet', 'cheatsheet.html']],
+    color: '#c42b5a',
+    art: 'handshake',
+    progress: { key: 'nsec.progress', total: 15, label: 'topics revised' },
+  },
+  {
+    id: 'cloud-iot-study',
+    group: 'courses',
+    title: 'Cloud Computing & IoT',
+    code: 'SUTD 50.046',
+    about: 'Sensors, MQTT, Docker, Kubernetes, localisation and radar. Change the numbers in each lab and see what happens.',
+    facts: ['13 topics', '256 flashcards'],
+    links: [['Questions', 'quiz.html'], ['Flashcards', 'flashcards.html'], ['Formula sheet', 'cheatsheet.html']],
+    color: '#1c6fd0',
+    art: 'pubsub',
+    progress: { key: 'ciot.progress', total: 13, label: 'topics revised' },
+  },
+];
