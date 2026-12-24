@@ -33,6 +33,17 @@
     { svg: arrow(76, 85, 106, 85) + arrow(150, 85, 182, 48) + arrow(150, 85, 182, 122) + arrow(262, 48, 302, 48, 'on') + arrow(262, 114, 302, 62, 'on') + arrow(262, 122, 302, 122) + box(42, 85, 68, 38, 'users') + box(128, 85, 44, 38, 'LB') + box(222, 48, 80, 38, 'server') + box(222, 122, 80, 38, 'server') + box(346, 48, 88, 38, 'cache', 'on') + box(346, 122, 88, 38, 'database'), say: 'Answer repeat reads from a cache' },
   ];
 
+  // Two Availability Zones: one fails, the other takes the traffic, a replacement starts.
+  function zones() {
+    const f = (a, b, toA, toB, say, name = 'server') => ({
+      svg: `<rect class="zn" x="216" y="8" width="172" height="70" rx="9"/><rect class="zn" x="216" y="92" width="172" height="70" rx="9"/>` + text(350, 48, 'zone A') + text(350, 132, 'zone B') +
+        arrow(80, 85, 106, 85) + (toA ? arrow(150, 85, 224, 48, toA) : '') + arrow(150, 85, 224, 122, toB) +
+        box(44, 85, 72, 38, 'users') + box(128, 85, 44, 38, 'LB') + box(268, 43, 84, 38, name, a) + box(268, 127, 84, 38, 'server', b),
+      say,
+    });
+    return [f('', '', ' ', ' ', 'Two zones share the traffic'), f('off', '', '', ' ', 'Zone A fails its health check', 'down'), f('off', 'on', '', 'on', 'All traffic goes to zone B', 'down'), f('ok', '', 'on', ' ', 'A replacement starts and traffic returns', 'new')];
+  }
+
   function handshake() {
     const msgs = [['SYN  seq=100', 1, 'The client asks to connect'], ['SYN-ACK  seq=300  ack=101', 0, 'The server agrees and waits'], ['ACK  ack=301', 1, 'The connection is open']];
     return msgs.map((m, n) => ({
@@ -56,5 +67,5 @@
     svg: [0, 1, 2].map(i => box(90 + i * 110, 85, 88, 104, ['read', 'try', 'check'][i], i === n ? 'on' : '')).join(''), say,
   }));
 
-  window.ART = { pointers, scaling, handshake, pubsub, cards };
+  window.ART = { pointers, scaling, zones, handshake, pubsub, cards };
 })();

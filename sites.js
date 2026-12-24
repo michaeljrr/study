@@ -29,6 +29,17 @@ window.SITES = [
     progress: { key: 'sd.status', min: 1, total: 38, label: 'pages read' },
   },
   {
+    id: 'aws-study',
+    group: 'interviews',
+    title: 'AWS',
+    about: 'The important AWS services in plain English, for interviews and for the Cloud Practitioner and Solutions Architect Associate exams.',
+    facts: ['21 topics', '164 exam-style questions'],
+    links: [['Service chooser', 'chooser.html'], ['Mock exam', 'mock.html'], ['Questions', 'quiz.html'], ['Flashcards', 'flashcards.html']],
+    color: '#b45309',
+    art: 'zones',
+    progress: { key: 'aws.done', total: 21, label: 'topics done' },
+  },
+  {
     id: 'network-sec-study',
     group: 'courses',
     title: 'Network Security',
